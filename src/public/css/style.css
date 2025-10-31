@@ -1,0 +1,70 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f6f6fa;color:#222}
+.a{color:#003399;text-decoration:none}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:16px 32px;background:#003399;color:#fff;box-shadow:0 2px 8px rgba(0,51,153,0.08)}
+.nav a{color:#fff;margin-right:18px;font-weight:500}
+.nav .nav-link{color:#fff;margin-right:12px;padding:8px 12px;border-radius:8px;display:inline-block;font-weight:600;text-decoration:none;transition:all .15s;background:transparent}
+/* unify color for all nav links */
+.nav .nav-link, .nav a{color:#fff}
+.nav .nav-link:hover{background:rgba(255,255,255,0.06);transform:translateY(-2px);opacity:1}
+.nav .nav-link.active{background:#fff;color:#003399;box-shadow:0 4px 16px rgba(0,0,0,0.08);transform:none}
+/* ensure formerly per-link special styles don't override unified color */
+.nav .nav-link--new, .nav .nav-link--new-user, .nav .nav-link--users{background:transparent;color:inherit;border:none}
+.nav .brand{font-weight:700;margin-right:24px;letter-spacing:1px;font-size:1.05em;display:flex;align-items:center;gap:12px;text-decoration:none}
+.nav .brand .logo{height:36px;margin-right:8px;vertical-align:middle}
+.nav .brand .brand-text{color:#fff}
+.container{max-width:1100px;margin:32px auto;padding:0 24px}
+.footer{padding:24px 16px;text-align:center;color:#444;background:#fff;border-top:2px solid #f6f6fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 16px rgba(0,51,153,0.07);border:1px solid #ececec}
+.num{font-size:32px;font-weight:800;margin:8px 0;color:#ff6600}
+.table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,51,153,.07)}
+.table thead{background:linear-gradient(180deg, #ffffff, #fbfbfd);}
+.table th{padding:14px;text-align:left;color:#003399;font-weight:700;border-bottom:1px solid #ececec}
+.table td{padding:14px;border-bottom:1px solid #ececec;text-align:left;color:#222}
+.table tbody tr:hover{background:rgba(0,51,153,0.03)}
+.table a{color:#003399}
+.form label{display:block;margin:12px 0;color:#003399;font-weight:500}
+.form input,.form textarea,.form select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff}
+.form button, .search button{padding:12px 18px;border:none;border-radius:8px;background:#003399;color:#fff;cursor:pointer;font-weight:600;transition:background 0.2s;margin-top:18px}
+.form button:hover, .search button:hover{background:#ff6600}
+.form select{margin-bottom:10px}
+.alert{background:#fff4e5;color:#ff6600;padding:12px;border-radius:8px;margin:12px 0;border:1px solid #ff6600}
+.pre{white-space:pre-wrap;background:#f6f6fa;padding:12px;border-radius:8px}
+
+/* Comments styling */
+.comments{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.comments .card{padding:12px 16px;border-radius:12px;background:#fff;border:1px solid #ececec;box-shadow:0 6px 18px rgba(0,0,0,0.04)}
+.comments .card p{margin:0 0 8px;color:#444}
+.comments .card small{color:#64748b}
+.comments .card .pre{background:transparent;padding:0;margin:0;color:#222}
+
+/* Page title label consistency */
+.page-title{color:#003399;font-size:1.6em;margin:8px 0 18px;font-weight:700}
+
+/* make table headers and titles consistent across views */
+.container h2, .container .page-title, .table th{font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif}
+/* Ensure page headings use the same institutional blue as the active nav item */
+.container h2{color:#003399;font-weight:700;font-size:1.6em;margin:8px 0 18px}
+.search{display:flex;gap:10px;margin:14px 0}
+.search input{flex:1;padding:12px;border:1px solid #cbd5e1;border-radius:8px}
+.login-page{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#003399;flex-direction:column;}
+.login-page-title{color:#fff;font-size:2em;font-weight:700;letter-spacing:1px}
+.login-card{background:#fff;color:#003399;width:420px;border-radius:18px;padding:32px;box-shadow:0 8px 32px rgba(0,51,153,.12)}
+.login-card h2{margin-top:0;color:#003399}
+.login-card label{display:block;margin:12px 0;color:#003399;font-weight:500}
+.login-card input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px}
+.login-card button{width:100%;padding:14px;border:none;border-radius:8px;background:#ff6600;color:#fff;cursor:pointer;margin-top:14px;font-weight:600;transition:background 0.2s}
+.login-card button:hover{background:#003399}
+.hint{font-size:13px;color:#444;margin-top:10px}
+
+/* Page title used on regular pages (not the centered login page) */
+.page-title{color:#003399;font-size:1.6em;margin:8px 0 18px;font-weight:700}
+
+/* Login screen specific tweaks: remove container padding, prevent scroll and hide footer */
+.login-screen{height:100vh;overflow:hidden;background:#003399}
+.login-screen main.container{padding:0;margin:0;max-width:100%;}
+.login-screen .login-page{min-height:100vh;background:transparent;padding:0}
+.login-screen .login-card{margin:0;box-shadow:0 12px 40px rgba(0,0,0,0.25)}
+.login-screen .footer{display:none}
+.login-screen .container{max-width:none}

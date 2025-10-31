@@ -1,0 +1,52 @@
+<h2>Chamado #<%= ticket.id %> — <%= ticket.title %></h2>
+
+<div class="ticket">
+  <p><b>Status:</b> <%= ticket.status %></p>
+  <p><b>Prioridade:</b> <%= ticket.priority %></p>
+  <p><b>Autor:</b> <%= ticket.author?.name %> (<%= ticket.author?.email %>)</p>
+  <p><b>Descrição:</b></p>
+  <pre class="pre"><%= ticket.description %></pre>
+  <p><b>Criado em:</b> <%= new Date(ticket.createdAt).toLocaleString('pt-BR') %></p>
+</div>
+
+<% if (currentUser && (currentUser.role === 'admin' || ticket.authorId === currentUser.id)) { %>
+  <p><a href="/tickets/<%= ticket.id %>/edit" class="btn">Editar Chamado</a></p>
+<% } %>
+
+<% if (currentUser && currentUser.role === 'admin') { %>
+  <form method="post" action="/tickets/<%= ticket.id %>/status" class="form">
+    <label>Alterar status
+      <select name="status">
+        <option value="aberto" <%= ticket.status==='aberto'?'selected':'' %>>Aberto</option>
+        <option value="em_andamento" <%= ticket.status==='em_andamento'?'selected':'' %>>Em andamento</option>
+        <option value="resolvido" <%= ticket.status==='resolvido'?'selected':'' %>>Resolvido</option>
+        <option value="fechado" <%= ticket.status==='fechado'?'selected':'' %>>Fechado</option>
+      </select>
+    </label>
+    <button type="submit">Salvar</button>
+  </form>
+<% } %>
+
+<hr>
+<h3>Comentários</h3>
+
+<div class="comments">
+  <% if (ticket.comments && ticket.comments.length) { %>
+    <% ticket.comments.forEach(function(c) { %>
+      <div class="card">
+        <p><b><%= c.author?.name || 'Usuário' %></b> - <small><%= new Date(c.createdAt).toLocaleString('pt-BR') %></small></p>
+        <pre class="pre"><%= c.body %></pre>
+      </div>
+    <% }) %>
+  <% } else { %>
+    <p>Nenhum comentário registrado.</p>
+  <% } %>
+</div>
+
+<% if (currentUser) { %>
+  <form method="post" action="/tickets/<%= ticket.id %>/comments" class="form">
+    <label for="body">Adicionar comentário</label>
+    <textarea id="body" name="body" rows="4" required></textarea>
+    <button type="submit">Adicionar comentário</button>
+  </form>
+<% } %>

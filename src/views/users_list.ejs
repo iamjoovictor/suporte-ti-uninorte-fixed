@@ -1,0 +1,28 @@
+<h2>Usuários</h2>
+<p><a href="/users/new">Novo Usuário</a></p>
+<table class="table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nome</th>
+      <th>E-mail</th>
+      <th>Tipo</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if (users && users.length) { %>
+      <% users.forEach(function(u) { %>
+        <tr>
+          <td><%= u.id %></td>
+          <td><%= u.name %></td>
+          <td><%= u.email %></td>
+          <td><%= u.role %></td>
+          <td><a href="/users/<%= u.id %>/edit">Editar</a></td>
+        </tr>
+      <% }) %>
+    <% } else { %>
+      <tr><td colspan="5">Nenhum usuário encontrado</td></tr>
+    <% } %>
+  </tbody>
+</table>

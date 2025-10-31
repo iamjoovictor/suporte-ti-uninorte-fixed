@@ -1,0 +1,30 @@
+<nav class="nav">
+  <div class="left">
+    <a href="/dashboard" class="brand">
+      <img src="/img/logo.svg" alt="UniNorte" class="logo">
+      <span>Central de Suporte Técnico - UNINORTE</span>
+    </a>
+    <% if (currentUser) { %>
+      <a href="/dashboard"
+        class="nav-link nav-link--reports <%= (currentPath === '/dashboard') ? 'active' : '' %>">Relatórios</a>
+      <a href="/tickets"
+        class="nav-link nav-link--tickets <%= (currentPath && currentPath.startsWith('/tickets') && currentPath !== '/tickets/new') ? 'active' : '' %>">Chamados</a>
+      <a href="/tickets/new" class="nav-link nav-link--new <%= (currentPath === '/tickets/new') ? 'active' : '' %>">Novo
+        Chamado</a>
+      <% if (currentUser.role==='admin' ) { %>
+        <a href="/users"
+          class="nav-link nav-link--users <%= (currentPath && currentPath.startsWith('/users') && currentPath !== '/users/new') ? 'active' : '' %>">Usuários</a>
+        <a href="/users/new"
+          class="nav-link nav-link--new-user <%= (currentPath === '/users/new') ? 'active' : '' %>">Novo Usuário</a>
+        <% } %>
+          <% } %>
+  </div>
+  <div class="right">
+    <% if (currentUser) { %>
+      <span class="user">Olá, <b>
+          <%= currentUser.name %>
+        </b> (<%= currentUser.role %>)</span>
+      <a href="/logout">Sair</a>
+      <% } %>
+  </div>
+</nav>

@@ -1,0 +1,26 @@
+<h2>Editar Chamado #<%= ticket.id %></h2>
+
+<% if (typeof error !== 'undefined' && error) { %>
+  <div class="alert"><%= error %></div>
+<% } %>
+
+<form method="post" action="/tickets/<%= ticket.id %>/edit" class="form">
+  <label>Título
+    <input type="text" name="title" value="<%= ticket.title %>" required>
+  </label>
+
+  <label>Descrição
+    <textarea name="description" rows="5" required><%= ticket.description %></textarea>
+  </label>
+
+  <label>Prioridade
+    <select name="priority">
+      <option value="baixa" <%= ticket.priority === 'baixa' ? 'selected' : '' %>>Baixa</option>
+      <option value="media" <%= ticket.priority === 'media' ? 'selected' : '' %>>Média</option>
+      <option value="alta" <%= ticket.priority === 'alta' ? 'selected' : '' %>>Alta</option>
+    </select>
+  </label>
+
+  <button type="submit">Salvar Alterações</button>
+  <a href="/tickets/<%= ticket.id %>" class="btn-secondary">Cancelar</a>
+</form>

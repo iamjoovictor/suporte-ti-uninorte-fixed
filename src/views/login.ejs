@@ -1,0 +1,31 @@
+<div class="login-page">
+  <main class="login-card">
+    <div class="login-brand">
+      <img src="/img/logo.svg" alt="UNINORTE" class="login-logo" />
+      <div>
+        <h2>Central de Suporte Técnico</h2>
+        <p class="lead">UNINORTE - Acesse sua conta para gerenciar chamados</p>
+      </div>
+    </div>
+
+    <h3>Entrar</h3>
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="alert"><%= error %></div>
+    <% } %>
+
+    <form method="post" action="/login" class="form">
+      <label>E-mail
+        <input type="email" name="email" required placeholder="seu@email.com">
+      </label>
+      <label>Senha
+        <input type="password" name="password" required placeholder="••••••••">
+      </label>
+      <button type="submit">Entrar</button>
+    </form>
+
+    <div class="login-footer">
+      <p class="hint">Ainda não tem conta? <a href="/register">Cadastre-se</a></p>
+      <!-- <p class="hint">Admin inicial: <code>admin@helpdesk.local</code> / <code>admin123</code></p> -->
+    </div>
+  </main>
+</div>

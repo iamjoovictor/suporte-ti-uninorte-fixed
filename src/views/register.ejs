@@ -1,0 +1,58 @@
+<div class="login-page">
+  <div class="login-card">
+    <h2>Cadastro de Usuário</h2>
+
+    <% if (error) { %>
+      <div class="alert"><%= error %></div>
+    <% } %>
+    <% if (success) { %>
+      <div class="alert" style="background:#ecfdf5;color:#065f46"><%= success %></div>
+    <% } %>
+
+    <form method="post" action="/register">
+      <label>Nome
+        <input name="name" type="text" required>
+      </label>
+      <label>E-mail
+        <input name="email" type="email" required>
+      </label>
+      <label>Senha
+        <input name="password" type="password" required>
+      </label>
+
+      <% if (currentUser && currentUser.role === 'admin') { %>
+        <label>Tipo de usuário
+          <select name="role">
+            <option value="comum">Usuário</option>
+            <option value="admin">Administrador</option>
+          </select>
+        </label>
+      <% } else if (adminSecretEnabled) { %>
+        <label style="display:block;margin-top:8px">
+          <input id="wantAdmin" type="checkbox" name="wantAdmin"> Desejo criar conta de administrador
+        </label>
+
+        <div id="adminSecretWrap" style="display:none;margin-top:8px">
+          <label>Código de administrador (obrigatório se deseja admin)
+            <input name="admin_secret" type="text" placeholder="Código de admin">
+          </label>
+          <input type="hidden" name="role" value="admin">
+        </div>
+        <script>
+          (function(){
+            var chk = document.getElementById('wantAdmin');
+            var wrap = document.getElementById('adminSecretWrap');
+            if(!chk) return;
+            chk.addEventListener('change', function(){
+              wrap.style.display = this.checked ? 'block' : 'none';
+            });
+          })();
+        </script>
+      <% } %>
+
+      <button type="submit">Cadastrar</button>
+    </form>
+
+    <p class="hint">Central de Suporte Técnico - UNINORTE</p>
+  </div>
+</div>

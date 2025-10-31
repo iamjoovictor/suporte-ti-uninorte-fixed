@@ -1,0 +1,29 @@
+<div class="container">
+  <h2 class="page-title">Cadastro de Usuário</h2>
+
+  <% if (error) { %>
+    <div class="alert"><%= error %></div>
+  <% } %>
+  <% if (success) { %>
+    <div class="pre"><%= success %></div>
+  <% } %>
+
+  <form class="form" action="/users/new" method="POST">
+    <label for="name">Nome</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="email">E-mail</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="password">Senha</label>
+    <input type="password" id="password" name="password" required>
+
+    <label for="type">Tipo de usuário</label>
+    <select id="type" name="role" required>
+      <option value="admin">Administrador</option>
+      <option value="user">Usuário</option>
+    </select>
+
+    <button type="submit">Cadastrar</button>
+  </form>
+</div>
